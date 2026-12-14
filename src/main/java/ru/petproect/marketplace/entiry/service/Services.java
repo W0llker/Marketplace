@@ -14,11 +14,13 @@ public class Services {
     @Column(name = "name_services", nullable = false, unique = true, length = 50)
     private String nameServices;
 
-    @Enumerated(EnumType.STRING)
-    private GameCategory gameCategory;
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "categories_id")
+    private GameCategories gameCategories;
 
-    @Enumerated(EnumType.STRING)
-    private ServiceType serviceType;
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "type_id")
+    private GameCategoriesType serviceType;
 
     @Column(name = "descriptions_service")
     private String descriptionServices;

@@ -8,24 +8,41 @@ import ru.petproect.marketplace.entiry.user.User;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
-import java.util.List;
 
 @Entity
 @Table(name = "orders")
 public class Order {
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;
+
+
     private LocalDateTime createOrder;
+
     @Enumerated(EnumType.STRING)
     private StatusOrder status;
+
     @ManyToOne
+    @JoinColumn(name = "user_id")
     private User user;
+
     @ManyToOne
+    @JoinColumn(name = "booster_id")
     private Booster booster;
+
     @ManyToOne
+    @JoinColumn(name = "manager_id")
     private Manager manager;
-    @OneToMany
-    private List<Services> services;
+
+    @ManyToOne
+    @JoinColumn(name = "service_id")
+    private Services services;
+
+    @ManyToOne
+    @JoinColumn(name = "feedback_id")
+    private Feedback feedback;
+
+
     private BigDecimal price;
 }

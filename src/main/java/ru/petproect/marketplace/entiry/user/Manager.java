@@ -11,6 +11,6 @@ public class Manager extends Account {
     @Enumerated(EnumType.STRING)
     private StatusAccount status;
 
-    @OneToMany
+    @OneToMany(mappedBy = "manager")
     List<Order> orders;
 }

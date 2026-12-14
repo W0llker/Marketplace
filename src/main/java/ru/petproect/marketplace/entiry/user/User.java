@@ -11,9 +11,9 @@ import java.util.List;
 @Entity
 @Table(name = "users")
 public class User extends Account {
-    @OneToMany
+    @OneToMany(mappedBy = "user")
     private List<Order> orders;
 
-    @OneToMany
+    @OneToMany(mappedBy = "user")
     private List<Feedback> feedbacks;
 }
