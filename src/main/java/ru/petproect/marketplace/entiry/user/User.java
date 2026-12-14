@@ -1,12 +1,19 @@
 package ru.petproect.marketplace.entiry.user;
 
-import com.fasterxml.jackson.annotation.JsonFormat;
+import jakarta.persistence.Entity;
+import jakarta.persistence.OneToMany;
+import jakarta.persistence.Table;
 import ru.petproect.marketplace.entiry.Feedback;
-import ru.petproect.marketplace.entiry.Orders;
+import ru.petproect.marketplace.entiry.Order;
 
 import java.util.List;
 
+@Entity
+@Table(name = "users")
 public class User extends Account {
-    private List<Orders> orders;
+    @OneToMany
+    private List<Order> orders;
+
+    @OneToMany
     private List<Feedback> feedbacks;
 }

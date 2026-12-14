@@ -1,0 +1,12 @@
+version: '3'
+
+services:
+  marketplace:
+    container_name: marketplace
+    image: postgres:15.3
+    environment:
+      POSTGRES_DB: market_place_db
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: 12345678
+    ports:
+      - "5435:5432"
