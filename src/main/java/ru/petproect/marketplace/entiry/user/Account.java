@@ -3,8 +3,6 @@ package ru.petproect.marketplace.entiry.user;
 import jakarta.persistence.*;
 
 @Entity
-@Inheritance(strategy = InheritanceType.SINGLE_TABLE)
-@DiscriminatorColumn(name = "account_role", discriminatorType = DiscriminatorType.STRING, length = 30)
 @Table(name = "accounts")
 public abstract class Account {
     @Id
@@ -26,4 +24,8 @@ public abstract class Account {
     @Column(name = "status_account", nullable = false, length = 30)
     @Enumerated(EnumType.STRING)
     private StatusAccount status;
+
+    @Column(name = "account_role", nullable = false, length = 30)
+    @Enumerated(EnumType.STRING)
+    private AccountRole role;
 }

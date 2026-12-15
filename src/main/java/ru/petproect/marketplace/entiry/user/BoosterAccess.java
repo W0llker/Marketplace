@@ -14,7 +14,7 @@ public class BoosterAccess {
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "booster_id", nullable = false)
-    private Booster booster;
+    private Account booster;
 
     @ManyToOne
     @JoinColumn(name = "type_id", nullable = false)
