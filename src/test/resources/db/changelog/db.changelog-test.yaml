@@ -1,0 +1,6 @@
+databaseChangeLog:
+  - includeAll:
+      path: db/changelog/0.0.1-test
+  - includeAll:
+      path: test-data
+      relativeToChangelogFile: true
