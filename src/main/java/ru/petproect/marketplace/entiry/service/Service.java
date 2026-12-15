@@ -5,8 +5,8 @@ import jakarta.persistence.*;
 import java.math.BigDecimal;
 
 @Entity
-@Table(name = "service")
-public class Services {
+@Table(name = "services")
+public class Service {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;
@@ -15,16 +15,12 @@ public class Services {
     private String nameServices;
 
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "categories_id")
-    private GameCategories gameCategories;
+    @JoinColumn(name = "type_id", nullable = false)
+    private GameCategoriesType typeId;
 
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "type_id")
-    private GameCategoriesType serviceType;
+    @Column(name = "descriptions")
+    private String description;
 
-    @Column(name = "descriptions_service")
-    private String descriptionServices;
-
-    @Column(nullable = false)
+    @Column(nullable = false, precision = 6, scale = 2)
     private BigDecimal price;
 }

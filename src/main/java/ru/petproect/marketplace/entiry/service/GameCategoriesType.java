@@ -3,7 +3,7 @@ package ru.petproect.marketplace.entiry.service;
 import jakarta.persistence.*;
 
 @Entity
-@Table(name = "service_type")
+@Table(name = "game_categories_type")
 public class GameCategoriesType {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -15,7 +15,7 @@ public class GameCategoriesType {
     @Column(length = 150, nullable = false)
     private String description;
 
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "categories_id")
+    @ManyToOne
+    @JoinColumn(name = "categories_id", nullable = false)
     private GameCategories gameCategories;
 }

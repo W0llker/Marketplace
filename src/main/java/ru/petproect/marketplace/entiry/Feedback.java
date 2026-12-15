@@ -10,14 +10,14 @@ public class Feedback {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;
 
-    @Column(nullable = false)
-    private Integer stars;
-
     @Column(nullable = false, length = 300)
     private String feedback;
 
+    @Column(nullable = false)
+    private Integer stars;
+
     @OneToOne
-    @JoinColumn(name = "order_id", nullable = false)
+    @JoinColumn(name = "order_id", nullable = false, unique = true)
     private Order order;
 
     @ManyToOne

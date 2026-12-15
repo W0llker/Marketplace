@@ -11,7 +11,7 @@ public class GameCategories {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;
 
-    @Column(unique = true, nullable = false, length = 50)
+    @Column(name = "name_category", unique = true, nullable = false, length = 50)
     private String nameCategory;
 
     @OneToMany(cascade = CascadeType.ALL, fetch = FetchType.LAZY, mappedBy = "gameCategories")

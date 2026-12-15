@@ -1,7 +1,7 @@
 package ru.petproect.marketplace.entiry;
 
 import jakarta.persistence.*;
-import ru.petproect.marketplace.entiry.service.Services;
+import ru.petproect.marketplace.entiry.service.Service;
 import ru.petproect.marketplace.entiry.user.Booster;
 import ru.petproect.marketplace.entiry.user.Manager;
 import ru.petproect.marketplace.entiry.user.User;
@@ -17,14 +17,15 @@ public class Order {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;
 
-
+    @Column(name = "create_order", nullable = false)
     private LocalDateTime createOrder;
 
     @Enumerated(EnumType.STRING)
+    @Column(length = 30, nullable = false)
     private StatusOrder status;
 
     @ManyToOne
-    @JoinColumn(name = "user_id")
+    @JoinColumn(name = "user_id", nullable = false)
     private User user;
 
     @ManyToOne
@@ -36,13 +37,12 @@ public class Order {
     private Manager manager;
 
     @ManyToOne
-    @JoinColumn(name = "service_id")
-    private Services services;
+    @JoinColumn(name = "service_id", nullable = false)
+    private Service services;
 
-    @ManyToOne
-    @JoinColumn(name = "feedback_id")
+    @OneToOne(cascade = CascadeType.ALL, mappedBy = "order")
     private Feedback feedback;
 
-
+    @Column(nullable = false, precision = 6, scale = 2)
     private BigDecimal price;
 }

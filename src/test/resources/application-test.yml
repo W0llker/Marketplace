@@ -1,15 +1,9 @@
 spring:
 
-  datasource:
-    url: jdbc:tc:postgresql:15.3:///marketplacedb
-
-
   liquibase:
-    # В тестах активен контекст "test": changeset'ы с context: test
-    # применятся только здесь, в проде — нет.
-    contexts: test
+    enabled: true
+    change-log: db/changelog/db.changelog-test.yaml
 
   jpa:
     hibernate:
-      # Hibernate не должен менять схему: за неё отвечает Liquibase.
       ddl-auto: validate
