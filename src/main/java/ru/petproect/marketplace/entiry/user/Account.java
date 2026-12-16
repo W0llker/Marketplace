@@ -37,13 +37,12 @@ public class Account {
     @Enumerated(EnumType.STRING)
     private AccountRole role;
 
-
     private boolean isVerified;
 
-    @Column(nullable = false, length = 250)
-    private String verficationToken;
+    @Column(nullable = false, length = 255)
+    private String verificationToken;
 
-    @Column(name = "reset_token")
+    @Column(name = "reset_token", length = 255)
     private String resetToken;
 
 }

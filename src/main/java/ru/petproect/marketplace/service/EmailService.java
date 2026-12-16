@@ -1,19 +1,20 @@
 package ru.petproect.marketplace.service;
 
 import jakarta.mail.internet.MimeMessage;
+import lombok.extern.log4j.Log4j2;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
-import org.springframework.mail.SimpleMailMessage;
 import org.springframework.mail.javamail.JavaMailSender;
 import org.springframework.mail.javamail.MimeMessageHelper;
 import org.springframework.stereotype.Service;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
+@Log4j2
 @Service
 public class EmailService {
     @Autowired
     private JavaMailSender gmailSender;
-    @Value("${EMAIL}")
+    @Value("${spring.mail.username}")
     private String from;
 
     public void sendVerificationEmail(String email, String verificationToken) {
@@ -25,7 +26,7 @@ public class EmailService {
 
     public void sendForgotPasswordEmail(String email, String resetToken) {
         String subject = "Forgot Password";
-        String path = "/req/signup/forgot";
+        String path = "/добавить урл обработки ошибки";
         String message = "Нажмите кнопку для сброса пароля";
         sendEmail(email, resetToken, subject, path, message);
     }
@@ -58,7 +59,7 @@ public class EmailService {
             gmailSender.send(mime);
 
         } catch (Exception e) {
-            System.err.println(e);
+            log.error("не удалось отправить сообщение {}", email, e);
         }
     }
 

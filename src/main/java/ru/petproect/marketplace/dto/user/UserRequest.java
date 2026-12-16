@@ -19,6 +19,6 @@ public class UserRequest {
 
     private String region;
 
-    private String verificationCode;
+    private String verificationToken;
 
 }

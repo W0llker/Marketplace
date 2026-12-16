@@ -2,7 +2,7 @@
 
 --changeset marketplace:001-create-accounts
 
- CREATE TABLE IF NOT EXISTS accounts (
+ CREATE TABLE accounts (
     id SERIAL PRIMARY KEY,
     login VARCHAR(85) not null unique,
     email VARCHAR(255) not null unique,
@@ -11,7 +11,10 @@
     account_role varchar(30) not null
     CONSTRAINT chk_account_role check ( account_role in ('USER','BOOSTER','MANAGER')),
     status_account varchar(30) not null
-    constraint chk_account_status check ( status_account in ('ACTIVE','INACTIVE','BANNED'))
+    constraint chk_account_status check ( status_account in ('ACTIVE','INACTIVE','BANNED')),
+    is_verified boolean,
+    verification_token VARCHAR(255) NOT NULL,
+    reset_token VARCHAR(255)
  );
 
 --rollback DROP TABLE accounts
