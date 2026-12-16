@@ -11,7 +11,7 @@
     account_role varchar(30) not null
     CONSTRAINT chk_account_role check ( account_role in ('USER','BOOSTER','MANAGER')),
     status_account varchar(30) not null
-    constraint chk_account_status check ( status_account in (  'ACTIVE','INACTIVE','BANNED'))
+    constraint chk_account_status check ( status_account in ('ACTIVE','INACTIVE','BANNED'))
  );
 
 --rollback DROP TABLE accounts

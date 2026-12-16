@@ -1,7 +1,7 @@
 package ru.petproect.marketplace.entiry;
 
 import jakarta.persistence.*;
-import ru.petproect.marketplace.entiry.user.User;
+import ru.petproect.marketplace.entiry.user.Account;
 
 @Entity
 @Table(name = "feedbacks")
@@ -22,5 +22,5 @@ public class Feedback {
 
     @ManyToOne
     @JoinColumn(name = "user_id", nullable = false)
-    private User user;
+    private Account user;
 }

@@ -1,10 +1,18 @@
 package ru.petproect.marketplace.entiry.user;
 
 import jakarta.persistence.*;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Data;
+import lombok.NoArgsConstructor;
 
+@Data
 @Entity
 @Table(name = "accounts")
-public abstract class Account {
+@Builder
+@AllArgsConstructor
+@NoArgsConstructor
+public class Account {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;
@@ -28,4 +36,14 @@ public abstract class Account {
     @Column(name = "account_role", nullable = false, length = 30)
     @Enumerated(EnumType.STRING)
     private AccountRole role;
+
+
+    private boolean isVerified;
+
+    @Column(nullable = false, length = 250)
+    private String verficationToken;
+
+    @Column(name = "reset_token")
+    private String resetToken;
+
 }

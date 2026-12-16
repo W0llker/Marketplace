@@ -2,9 +2,7 @@ package ru.petproect.marketplace.entiry;
 
 import jakarta.persistence.*;
 import ru.petproect.marketplace.entiry.service.Service;
-import ru.petproect.marketplace.entiry.user.Booster;
-import ru.petproect.marketplace.entiry.user.Manager;
-import ru.petproect.marketplace.entiry.user.User;
+import ru.petproect.marketplace.entiry.user.Account;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
@@ -26,15 +24,15 @@ public class Order {
 
     @ManyToOne
     @JoinColumn(name = "user_id", nullable = false)
-    private User user;
+    private Account user;
 
     @ManyToOne
     @JoinColumn(name = "booster_id")
-    private Booster booster;
+    private Account booster;
 
     @ManyToOne
     @JoinColumn(name = "manager_id")
-    private Manager manager;
+    private Account manager;
 
     @ManyToOne
     @JoinColumn(name = "service_id", nullable = false)
