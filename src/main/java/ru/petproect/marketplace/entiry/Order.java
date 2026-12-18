@@ -1,7 +1,7 @@
 package ru.petproect.marketplace.entiry;
 
 import jakarta.persistence.*;
-import ru.petproect.marketplace.entiry.service.Service;
+import ru.petproect.marketplace.entiry.service.Amenities;
 import ru.petproect.marketplace.entiry.user.Account;
 
 import java.math.BigDecimal;
@@ -35,8 +35,8 @@ public class Order {
     private Account manager;
 
     @ManyToOne
-    @JoinColumn(name = "service_id", nullable = false)
-    private Service services;
+    @JoinColumn(name = "amenities_id", nullable = false)
+    private Amenities amenities;
 
     @OneToOne(cascade = CascadeType.ALL, mappedBy = "order")
     private Feedback feedback;

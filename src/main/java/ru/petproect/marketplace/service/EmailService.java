@@ -19,14 +19,14 @@ public class EmailService {
 
     public void sendVerificationEmail(String email, String verificationToken) {
         String subject = "Email Verification";
-        String path = "/req/signup/verify";
+        String path = "/marketplace/verify";
         String message = "Нажмите на кнопку для верификации вашей почты";
         sendEmail(email, verificationToken, subject, path, message);
     }
 
     public void sendForgotPasswordEmail(String email, String resetToken) {
         String subject = "Forgot Password";
-        String path = "/добавить урл обработки ошибки";
+        String path = "/neeed url";
         String message = "Нажмите кнопку для сброса пароля";
         sendEmail(email, resetToken, subject, path, message);
     }

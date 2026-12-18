@@ -52,6 +52,10 @@ public class UserService implements UserServiceApi {
         accountRepository.updateVerificationToken(id, verificationToken);
     }
 
+    public void updateAccountVerified(Integer id) {
+        accountRepository.updateAccountVerified(id);
+    }
+
     public Account findByEmail(String email) {
         return accountRepository.findByEmail(email);
     }

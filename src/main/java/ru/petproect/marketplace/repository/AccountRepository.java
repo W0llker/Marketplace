@@ -11,4 +11,8 @@ public interface AccountRepository extends JpaRepository<Account, Integer> {
     @Modifying
     @Query("UPDATE Account SET verificationToken = :verificationToken WHERE id = :id")
     void updateVerificationToken(Integer id, String verificationToken);
+
+    @Modifying
+    @Query("UPDATE Account SET isVerified = true, verificationToken = null WHERE id = :id")
+    void updateAccountVerified(Integer id);
 }

@@ -44,9 +44,9 @@ public class SecurityConfig {
                 .csrf(AbstractHttpConfigurer::disable)
 
                 .formLogin(formLogin ->
-                        formLogin.loginPage("/login")
+                        formLogin
+                                .loginPage("/login")
                                 .usernameParameter("login"))
-
 
                 .build();
     }

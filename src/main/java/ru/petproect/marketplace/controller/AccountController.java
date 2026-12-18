@@ -1,12 +1,10 @@
 package ru.petproect.marketplace.controller;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 import ru.petproect.marketplace.dto.user.UserRequest;
 import ru.petproect.marketplace.service.EmailService;
 import ru.petproect.marketplace.service.UserService;
@@ -21,6 +19,8 @@ public class AccountController {
     private BCryptPasswordEncoder passwordEncoder;
     @Autowired
     private EmailService emailService;
+    @Autowired
+    private JwtTokenUtil jwtTokenUtil;
 
     //todo добавить проверку уникального логина
     @PostMapping("/registration")
@@ -44,5 +44,19 @@ public class AccountController {
         userService.save(request);
         emailService.sendVerificationEmail(request.getEmail(), verificationToken);
         return ResponseEntity.ok("Регистрация отправлена. Проверьте почту для подтверждения");
+    }
+
+    @GetMapping("/verify")
+    public ResponseEntity<?> verifyUser(@RequestParam("token") String token) {
+        var emailString = jwtTokenUtil.extractEmail(token);
+        var userEmail = userService.findByEmail(emailString);
+
+        if (userEmail == null || userEmail.getVerificationToken() == null)
+            return ResponseEntity.status(HttpStatus.FORBIDDEN).body("TOKEN EXPIRED");
+        else if (!jwtTokenUtil.validateToken(token) || userEmail.getVerificationToken().equals(token))
+            return ResponseEntity.status(HttpStatus.FORBIDDEN).body("TOKEN EXPIRED");
+        userService.updateAccountVerified(userEmail.getId());
+
+        return ResponseEntity.ok("VERIFIED ACCOUNT");
     }
 }

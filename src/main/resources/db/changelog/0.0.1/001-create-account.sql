@@ -13,7 +13,7 @@
     status_account varchar(30) not null
     constraint chk_account_status check ( status_account in ('ACTIVE','INACTIVE','BANNED')),
     is_verified boolean,
-    verification_token VARCHAR(255) NOT NULL,
+    verification_token VARCHAR(255),
     reset_token VARCHAR(255)
  );
 

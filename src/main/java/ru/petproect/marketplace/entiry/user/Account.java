@@ -39,7 +39,7 @@ public class Account {
 
     private boolean isVerified;
 
-    @Column(nullable = false, length = 255)
+    @Column(length = 255)
     private String verificationToken;
 
     @Column(name = "reset_token", length = 255)

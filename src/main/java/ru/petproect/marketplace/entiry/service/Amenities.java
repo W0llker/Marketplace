@@ -5,8 +5,8 @@ import jakarta.persistence.*;
 import java.math.BigDecimal;
 
 @Entity
-@Table(name = "services")
-public class Service {
+@Table(name = "amenities")
+public class Amenities {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;

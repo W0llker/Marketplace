@@ -2,7 +2,7 @@
 
 --changeset marketplace:004-create-services
 
- CREATE TABLE services (
+ CREATE TABLE amenities (
     id SERIAL PRIMARY KEY,
     name_services VARCHAR(50) NOT NULL UNIQUE,
     type_id INT NOT NULL,

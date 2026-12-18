@@ -9,7 +9,7 @@ CREATE TABLE orders (
     user_id INT NOT NULL,
     booster_id INT,
     manager_id INT,
-    service_id INT NOT NULL,
+    amenities_id INT NOT NULL,
     price NUMERIC(6,2) NOT NULL,
     CONSTRAINT fk_order_user_id
     FOREIGN KEY (user_id) REFERENCES accounts(id),
@@ -18,6 +18,6 @@ CREATE TABLE orders (
     CONSTRAINT fk_order_manager_id
     FOREIGN KEY (manager_id) REFERENCES accounts(id),
     CONSTRAINT fk_order_service_id
-    FOREIGN KEY (service_id) REFERENCES services(id)
+    FOREIGN KEY (amenities_id) REFERENCES amenities(id)
  );
 --rollback DROP TABLE orders;
