@@ -1,11 +1,19 @@
 package ru.petproect.marketplace.entiry.service;
 
 import jakarta.persistence.*;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Data;
+import lombok.NoArgsConstructor;
 
 import java.math.BigDecimal;
 
 @Entity
 @Table(name = "amenities")
+@Data
+@Builder
+@AllArgsConstructor
+@NoArgsConstructor
 public class Amenities {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)

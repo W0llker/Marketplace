@@ -1,10 +1,12 @@
 package ru.petproect.marketplace.dto.game_categories;
 
-import jakarta.persistence.*;
-import ru.petproect.marketplace.entiry.service.GameCategoriesType;
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.NoArgsConstructor;
 
-import java.util.Set;
-
+@Data
+@AllArgsConstructor
+@NoArgsConstructor
 public class GameCategoriesRequest {
     private String nameCategory;
 }

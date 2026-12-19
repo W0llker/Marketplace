@@ -1,11 +1,13 @@
 package ru.petproect.marketplace.dto.game_categories;
 
-import jakarta.persistence.Column;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
-import ru.petproect.marketplace.entiry.service.GameCategories;
 
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+
+@Data
+@AllArgsConstructor
+@NoArgsConstructor
 public class GameCategoriesTypeRequest {
 
     private String nameType;

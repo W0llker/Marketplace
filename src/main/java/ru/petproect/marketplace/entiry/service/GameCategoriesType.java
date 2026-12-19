@@ -1,9 +1,17 @@
 package ru.petproect.marketplace.entiry.service;
 
 import jakarta.persistence.*;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Data;
+import lombok.NoArgsConstructor;
 
 @Entity
 @Table(name = "game_categories_type")
+@Data
+@Builder
+@AllArgsConstructor
+@NoArgsConstructor
 public class GameCategoriesType {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)

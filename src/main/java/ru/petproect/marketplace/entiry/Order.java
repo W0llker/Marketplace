@@ -1,6 +1,10 @@
 package ru.petproect.marketplace.entiry;
 
 import jakarta.persistence.*;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Data;
+import lombok.NoArgsConstructor;
 import ru.petproect.marketplace.entiry.service.Amenities;
 import ru.petproect.marketplace.entiry.user.Account;
 
@@ -9,6 +13,10 @@ import java.time.LocalDateTime;
 
 @Entity
 @Table(name = "orders")
+@Data
+@Builder
+@AllArgsConstructor
+@NoArgsConstructor
 public class Order {
 
     @Id
