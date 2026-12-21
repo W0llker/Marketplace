@@ -19,12 +19,12 @@ public class Amenities {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;
 
-    @Column(name = "name_services", nullable = false, unique = true, length = 50)
-    private String nameServices;
+    @Column(name = "name", nullable = false, unique = true, length = 50)
+    private String name;
 
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "type_id", nullable = false)
-    private GameCategoriesType typeId;
+    @JoinColumn(name = "categories_id", nullable = false)
+    private Categories categories;
 
     @Column(name = "descriptions")
     private String description;

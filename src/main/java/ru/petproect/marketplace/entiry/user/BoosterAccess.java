@@ -5,7 +5,7 @@ import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
-import ru.petproect.marketplace.entiry.service.GameCategoriesType;
+import ru.petproect.marketplace.entiry.service.Categories;
 
 @Entity
 @Table(name = "booster_access", uniqueConstraints =
@@ -25,7 +25,7 @@ public class BoosterAccess {
     private Account booster;
 
     @ManyToOne
-    @JoinColumn(name = "type_id", nullable = false)
-    private GameCategoriesType type;
+    @JoinColumn(name = "categories_id", nullable = false)
+    private Categories categories;
 
 }

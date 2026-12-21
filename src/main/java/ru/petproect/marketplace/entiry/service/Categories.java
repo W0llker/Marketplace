@@ -6,22 +6,24 @@ import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
-import java.util.Set;
-
 @Entity
-@Table(name = "game_categories")
+@Table(name = "categories")
 @Data
 @Builder
 @AllArgsConstructor
 @NoArgsConstructor
-public class GameCategories {
+public class Categories {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;
 
-    @Column(name = "name_category", unique = true, nullable = false, length = 50)
-    private String nameCategory;
+    @Column(name = "name", nullable = false, unique = true, length = 50)
+    private String name;
 
-    @OneToMany(cascade = CascadeType.ALL, fetch = FetchType.LAZY, mappedBy = "gameCategories")
-    private Set<GameCategoriesType> service;
+    @Column(length = 150, nullable = false)
+    private String description;
+
+    @ManyToOne
+    @JoinColumn(name = "game_id", nullable = false)
+    private Game game;
 }

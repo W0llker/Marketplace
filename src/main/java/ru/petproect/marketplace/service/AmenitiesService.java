@@ -3,14 +3,15 @@ package ru.petproect.marketplace.service;
 import jakarta.transaction.Transactional;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
-import ru.petproect.marketplace.dto.game_categories.GameCategoriesRequest;
-import ru.petproect.marketplace.dto.game_categories.GameCategoriesResponse;
-import ru.petproect.marketplace.dto.game_categories.GameCategoriesTypeResponse;
-import ru.petproect.marketplace.dto.mapper.GameCategoriesMapper;
-import ru.petproect.marketplace.dto.mapper.GameCategoriesTypeMapper;
-import ru.petproect.marketplace.entiry.service.Amenities;
+import ru.petproect.marketplace.dto.amenities.AmenitiesResponse;
+import ru.petproect.marketplace.dto.game_categories.CategoriesResponse;
+import ru.petproect.marketplace.dto.game_categories.GameResponse;
+import ru.petproect.marketplace.dto.mapper.AmenitiesMapper;
+import ru.petproect.marketplace.dto.mapper.CategoriesMapper;
+import ru.petproect.marketplace.dto.mapper.GameMapper;
 import ru.petproect.marketplace.repository.AmenitiesRepository;
-import ru.petproect.marketplace.repository.GameCategoriesRepository;
+import ru.petproect.marketplace.repository.CategoriesRepository;
+import ru.petproect.marketplace.repository.GameRepository;
 
 import java.util.List;
 
@@ -22,23 +23,37 @@ public class AmenitiesService {
     private AmenitiesRepository amenitiesRepository;
 
     @Autowired
-    private GameCategoriesRepository gameCategoriesRepository;
+    private GameRepository gameRepository;
 
     @Autowired
-    private GameCategoriesMapper gameCategoriesMapper;
+    private CategoriesRepository categoriesRepository;
 
     @Autowired
-    private GameCategoriesTypeMapper gameCategoriesTypeMapper;
+    private GameMapper gameMapper;
 
-    public List<GameCategoriesResponse> getAllGameCategories() {
-        var gameCategories = gameCategoriesRepository.findAll().stream()
-                .map(gameCategoriesMapper::toDto)
+    @Autowired
+    private CategoriesMapper categoriesMapper;
+
+    @Autowired
+    private AmenitiesMapper amenitiesMapper;
+
+    public List<GameResponse> getAllGame() {
+        var gameCategories = gameRepository.findAll().stream()
+                .map(gameMapper::toDto)
                 .toList();
         return gameCategories;
     }
 
-    public List<GameCategoriesTypeResponse> getAllTypeCategoriesInGame(Integer gameCategoryId) {
-        return null;
+    public List<CategoriesResponse> getAllCategoriesInGame(Integer gameCategoryId) {
+        return categoriesRepository.findCategoriesByGameId(gameCategoryId).stream()
+                .map(categoriesMapper::toDto)
+                .toList();
+    }
+
+    public List<AmenitiesResponse> getAllAmenitiesInGameByCategories(Integer gameCategoryId) {
+        return amenitiesRepository.findAllByCategoriesId(gameCategoryId).stream()
+                .map(amenitiesMapper::toDto)
+                .toList();
     }
 
 }

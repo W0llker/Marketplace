@@ -5,5 +5,9 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 
 @Data
-public class GameCategoriesTypeResponse {
+@AllArgsConstructor
+@NoArgsConstructor
+public class GameResponse {
+    private Integer id;
+    private String name;
 }

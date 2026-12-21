@@ -3,7 +3,7 @@
 --changeset marketplace:seed-booster-access
 -- Each booster has access to 3 service types and always covers both games
 -- Types 1-5: Dota 2, types 6-10: World of Warcraft
-INSERT INTO booster_access (id, booster_id, type_id) VALUES
+INSERT INTO booster_access (id, booster_id, categories_id) VALUES
     (1,  16, 1),
     (2,  16, 2),
     (3,  16, 6),

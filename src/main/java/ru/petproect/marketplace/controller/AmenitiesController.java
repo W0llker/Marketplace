@@ -2,13 +2,11 @@ package ru.petproect.marketplace.controller;
 
 
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
-import ru.petproect.marketplace.dto.game_categories.GameCategoriesResponse;
-import ru.petproect.marketplace.entiry.service.GameCategories;
+import org.springframework.web.bind.annotation.*;
+import ru.petproect.marketplace.dto.amenities.AmenitiesResponse;
+import ru.petproect.marketplace.dto.game_categories.CategoriesResponse;
+import ru.petproect.marketplace.dto.game_categories.GameResponse;
 import ru.petproect.marketplace.service.AmenitiesService;
 
 import java.util.List;
@@ -21,8 +19,26 @@ public class AmenitiesController {
     private AmenitiesService amenitiesService;
 
     @GetMapping
-    public List<GameCategoriesResponse> getAllGameCategories() {
-        var allCategories = amenitiesService.getAllGameCategories();
-        return allCategories;
+    public ResponseEntity<List<GameResponse>> getAllGame() {
+        return ResponseEntity.ok(amenitiesService.getAllGame());
+    }
+
+    @GetMapping("/game/{idGame}")
+    public ResponseEntity<List<CategoriesResponse>> getGameCategories(@PathVariable Integer idGame) {
+        if (idGame == null)
+            return ResponseEntity.badRequest().build();
+
+
+        return ResponseEntity.ok(amenitiesService.getAllCategoriesInGame(idGame));
+    }
+
+    @GetMapping("/game/{idGame}/categories/{idCategories}")
+    public ResponseEntity<List<AmenitiesResponse>> getAllAmenitiesByCategory(@PathVariable Integer idGame,
+                                                                             @PathVariable Integer idCategories) {
+        if (idGame == null || idCategories == null)
+            return ResponseEntity.badRequest().build();
+
+
+        return ResponseEntity.ok(amenitiesService.getAllAmenitiesInGameByCategories(idCategories));
     }
 }
