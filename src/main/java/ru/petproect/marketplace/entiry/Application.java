@@ -6,7 +6,6 @@ import ru.petproect.marketplace.entiry.service.Categories;
 import ru.petproect.marketplace.entiry.user.Account;
 
 import java.time.LocalDateTime;
-import java.util.List;
 import java.util.Set;
 
 @Entity
@@ -35,7 +34,7 @@ public class Application {
     @ManyToMany(cascade = CascadeType.ALL)
     @JoinTable(name = "application_categories",
             joinColumns = @JoinColumn(name = "application_id"),
-            inverseJoinColumns = @JoinColumn(name = "categories-id"))
+            inverseJoinColumns = @JoinColumn(name = "categories_id"))
     @ToString.Exclude
     @EqualsAndHashCode.Exclude
     private Set<Categories> categories;
