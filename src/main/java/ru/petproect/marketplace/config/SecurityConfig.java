@@ -51,21 +51,18 @@ public class SecurityConfig {
                 .build();
     }
 
+    @Bean
+    public UserDetailsService userDetailsService() {
+        return new UserDetailsService() {
+            @Override
+            public UserDetails loadUserByUsername(String emailAccount) throws UsernameNotFoundException {
+                Account account = accountRepository
+                        .findAccountByEmailIgnoreCase(emailAccount)
+                        .orElseThrow(() -> new UsernameNotFoundException("No user found with email: " + emailAccount));
+
+                Set<SimpleGrantedAuthority> roles = Collections.singleton(account.getRole().toAuthority());
+                return new User(account.getEmail(), account.getPassword(), roles);
+            }
+        };
+    }
 }
-//    @Bean
-//    public UserDetailsService userDetailsService() {
-//        return null;
-//        return new UserDetailsService() {
-//            @Override
-//            public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
-//                Account account = accountRepository
-//                        .findByEmailIgnoreCase(username)
-//                        .orElseThrow(() -> new UsernameNotFoundException("No user found with username: " + username));
-//
-//                Set<SimpleGrantedAuthority> roles = Collections.singleton(user.getRole().toAuthority());
-//                return new User(
-//                        user.getEmail(),
-//                        user.getPassword(),
-//                        roles);
-//            }
-//        }

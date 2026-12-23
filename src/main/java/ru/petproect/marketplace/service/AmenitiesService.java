@@ -19,23 +19,27 @@ import java.util.List;
 @Transactional
 public class AmenitiesService {
 
-    @Autowired
-    private AmenitiesRepository amenitiesRepository;
+    private final AmenitiesRepository amenitiesRepository;
+
+    private final GameRepository gameRepository;
+
+    private final CategoriesRepository categoriesRepository;
+
+    private final GameMapper gameMapper;
+
+    private final CategoriesMapper categoriesMapper;
+
+    private final AmenitiesMapper amenitiesMapper;
 
     @Autowired
-    private GameRepository gameRepository;
-
-    @Autowired
-    private CategoriesRepository categoriesRepository;
-
-    @Autowired
-    private GameMapper gameMapper;
-
-    @Autowired
-    private CategoriesMapper categoriesMapper;
-
-    @Autowired
-    private AmenitiesMapper amenitiesMapper;
+    public AmenitiesService(AmenitiesRepository amenitiesRepository, GameRepository gameRepository, CategoriesRepository categoriesRepository, GameMapper gameMapper, CategoriesMapper categoriesMapper, AmenitiesMapper amenitiesMapper) {
+        this.amenitiesRepository = amenitiesRepository;
+        this.gameRepository = gameRepository;
+        this.categoriesRepository = categoriesRepository;
+        this.gameMapper = gameMapper;
+        this.categoriesMapper = categoriesMapper;
+        this.amenitiesMapper = amenitiesMapper;
+    }
 
     public List<GameResponse> getAllGame() {
         var gameCategories = gameRepository.findAll().stream()

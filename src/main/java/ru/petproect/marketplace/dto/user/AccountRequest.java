@@ -1,16 +1,13 @@
 package ru.petproect.marketplace.dto.user;
 
-
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
-import ru.petproect.marketplace.entiry.user.AccountRole;
-import ru.petproect.marketplace.entiry.user.StatusAccount;
 
 @Data
 @AllArgsConstructor
 @NoArgsConstructor
-public class UserResponse {
+public class AccountRequest {
 
     private Integer id;
 
@@ -18,9 +15,10 @@ public class UserResponse {
 
     private String email;
 
+    private String password;
+
     private String region;
 
-    private StatusAccount status;
+    private String verificationToken;
 
-    private AccountRole role;
 }

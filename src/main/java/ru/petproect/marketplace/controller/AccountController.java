@@ -5,16 +5,16 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.web.bind.annotation.*;
-import ru.petproect.marketplace.dto.user.UserRequest;
+import ru.petproect.marketplace.dto.user.AccountRequest;
 import ru.petproect.marketplace.service.EmailService;
-import ru.petproect.marketplace.service.UserService;
+import ru.petproect.marketplace.service.AccountService;
 import ru.petproect.marketplace.utils.JwtTokenUtil;
 
 @RestController
 @RequestMapping("/marketplace")
 public class AccountController {
     @Autowired
-    private UserService userService;
+    private AccountService accountService;
     @Autowired
     private BCryptPasswordEncoder passwordEncoder;
     @Autowired
@@ -24,16 +24,16 @@ public class AccountController {
 
     //todo добавить проверку уникального логина
     @PostMapping("/registration")
-    public ResponseEntity<String> registration(@RequestBody UserRequest request) {
+    public ResponseEntity<String> registration(@RequestBody AccountRequest request) {
 
-        var checkUser = userService.findByEmail(request.getEmail());
+        var checkUser = accountService.findByEmail(request.getEmail());
 
         if (checkUser != null) {
             if (checkUser.isVerified()) {
                 return ResponseEntity.badRequest().body("Уже создан пользователь с таким email");
             } else {
                 String verificationToken = JwtTokenUtil.generateToken(request.getEmail());
-                userService.updateVerificationToken(checkUser.getId(), verificationToken);
+                accountService.updateVerificationToken(checkUser.getId(), verificationToken);
                 emailService.sendVerificationEmail(request.getEmail(), verificationToken);
                 return ResponseEntity.ok("Повторно отправили письмо на ваш email для подтверждения");
             }
@@ -41,7 +41,7 @@ public class AccountController {
         request.setPassword(passwordEncoder.encode(request.getPassword()));
         String verificationToken = JwtTokenUtil.generateToken(request.getEmail());
         request.setVerificationToken(verificationToken);
-        userService.save(request);
+        accountService.save(request);
         emailService.sendVerificationEmail(request.getEmail(), verificationToken);
         return ResponseEntity.ok("Регистрация отправлена. Проверьте почту для подтверждения");
     }
@@ -49,13 +49,13 @@ public class AccountController {
     @GetMapping("/verify")
     public ResponseEntity<?> verifyUser(@RequestParam("token") String token) {
         var emailString = jwtTokenUtil.extractEmail(token);
-        var userEmail = userService.findByEmail(emailString);
+        var userEmail = accountService.findByEmail(emailString);
 
         if (userEmail == null || userEmail.getVerificationToken() == null)
             return ResponseEntity.status(HttpStatus.FORBIDDEN).body("TOKEN EXPIRED");
         else if (!jwtTokenUtil.validateToken(token) || userEmail.getVerificationToken().equals(token))
             return ResponseEntity.status(HttpStatus.FORBIDDEN).body("TOKEN EXPIRED");
-        userService.updateAccountVerified(userEmail.getId());
+        accountService.updateAccountVerified(userEmail.getId());
 
         return ResponseEntity.ok("VERIFIED ACCOUNT");
     }

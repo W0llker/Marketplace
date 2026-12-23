@@ -1,7 +1,7 @@
 package ru.petproect.marketplace.service.api;
 
-import ru.petproect.marketplace.dto.user.UserRequest;
-import ru.petproect.marketplace.dto.user.UserResponse;
+import ru.petproect.marketplace.dto.user.AccountRequest;
+import ru.petproect.marketplace.dto.user.AccountResponse;
 
-public interface UserServiceApi extends CrudApi<UserRequest, UserResponse> {
+public interface UserServiceApi extends CrudApi<AccountRequest, AccountResponse> {
 }
