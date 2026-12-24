@@ -12,6 +12,7 @@ import java.math.BigDecimal;
 public class AmenitiesResponse {
 
     private Integer id;
+
     private String name;
 
     private CategoriesResponse categories;

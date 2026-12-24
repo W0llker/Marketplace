@@ -15,6 +15,7 @@ import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
 import org.springframework.security.web.context.HttpSessionSecurityContextRepository;
 import org.springframework.security.web.context.SecurityContextRepository;
 import ru.petproect.marketplace.entiry.user.Account;
@@ -39,14 +40,22 @@ public class SecurityConfig {
     }
 
     @Bean
-    public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
+    public SecurityFilterChain filterChain(HttpSecurity http, JwtAuthenticationFilter jwtFilter) throws Exception {
         return http
                 .csrf(AbstractHttpConfigurer::disable)
+                .passwordManagement(AbstractHttpConfigurer::disable)
+
 
                 .formLogin(formLogin ->
                         formLogin
-                                .loginPage("/login")
-                                .usernameParameter("login"))
+                                .loginPage("/marketplace/login")
+                                .usernameParameter("email"))
+
+                .logout(logout ->
+                        logout
+                                .logoutUrl("/logout"))
+
+                .addFilterBefore(jwtFilter, UsernamePasswordAuthenticationFilter.class)
 
                 .build();
     }
@@ -64,5 +73,11 @@ public class SecurityConfig {
                 return new User(account.getEmail(), account.getPassword(), roles);
             }
         };
+    }
+
+    @Bean
+    public AuthenticationManager authenticationManager(AuthenticationConfiguration config)
+            throws Exception {
+        return config.getAuthenticationManager();
     }
 }

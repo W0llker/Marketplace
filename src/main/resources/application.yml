@@ -26,6 +26,11 @@ spring:
     hibernate:
       ddl-auto: validate
     show-sql: true
+    open-in-view: false
+    properties:
+      hibernate:
+        generate_statistics: true
+
 
 server:
   servlet:

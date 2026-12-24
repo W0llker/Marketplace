@@ -1,4 +1,4 @@
-package ru.petproect.marketplace.dto.user;
+package ru.petproect.marketplace.dto.user.registration;
 
 
 import lombok.AllArgsConstructor;

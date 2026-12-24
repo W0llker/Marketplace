@@ -3,9 +3,13 @@ package ru.petproect.marketplace.controller;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.authentication.AuthenticationManager;
+import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.web.bind.annotation.*;
-import ru.petproect.marketplace.dto.user.AccountRequest;
+import ru.petproect.marketplace.dto.user.login.LoginRequest;
+import ru.petproect.marketplace.dto.user.login.LoginResponse;
+import ru.petproect.marketplace.dto.user.registration.AccountRequest;
 import ru.petproect.marketplace.service.EmailService;
 import ru.petproect.marketplace.service.AccountService;
 import ru.petproect.marketplace.utils.JwtTokenUtil;
@@ -21,6 +25,8 @@ public class AccountController {
     private EmailService emailService;
     @Autowired
     private JwtTokenUtil jwtTokenUtil;
+    @Autowired
+    private AuthenticationManager authenticationManager;
 
     //todo добавить проверку уникального логина
     @PostMapping("/registration")
@@ -58,5 +64,14 @@ public class AccountController {
         accountService.updateAccountVerified(userEmail.getId());
 
         return ResponseEntity.ok("VERIFIED ACCOUNT");
+    }
+
+    @GetMapping("/login")
+    public ResponseEntity<LoginResponse> login(@RequestBody LoginRequest loginRequest) {
+        authenticationManager.authenticate(
+                new UsernamePasswordAuthenticationToken(loginRequest.email(), loginRequest.password()));
+        String token = JwtTokenUtil.generateToken(loginRequest.email());
+
+        return ResponseEntity.ok(new LoginResponse(token));
     }
 }

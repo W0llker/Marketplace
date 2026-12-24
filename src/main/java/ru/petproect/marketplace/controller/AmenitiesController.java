@@ -25,9 +25,9 @@ public class AmenitiesController {
 
     @GetMapping("/game/{idGame}")
     public ResponseEntity<List<CategoriesResponse>> getGameCategories(@PathVariable Integer idGame) {
+
         if (idGame == null)
             return ResponseEntity.badRequest().build();
-
 
         return ResponseEntity.ok(amenitiesService.getAllCategoriesInGame(idGame));
     }

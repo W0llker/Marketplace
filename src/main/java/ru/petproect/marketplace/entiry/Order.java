@@ -1,10 +1,8 @@
 package ru.petproect.marketplace.entiry;
 
 import jakarta.persistence.*;
-import lombok.AllArgsConstructor;
-import lombok.Builder;
-import lombok.Data;
-import lombok.NoArgsConstructor;
+import lombok.*;
+import org.springframework.data.jpa.repository.EntityGraph;
 import ru.petproect.marketplace.entiry.service.Amenities;
 import ru.petproect.marketplace.entiry.user.Account;
 
@@ -47,6 +45,8 @@ public class Order {
     private Amenities amenities;
 
     @OneToOne(cascade = CascadeType.ALL, mappedBy = "order")
+    @ToString.Exclude
+    @EqualsAndHashCode.Exclude
     private Feedback feedback;
 
     @Column(nullable = false, precision = 6, scale = 2)

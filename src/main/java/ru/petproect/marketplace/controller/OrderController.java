@@ -33,8 +33,7 @@ public class OrderController {
     public ResponseEntity<OrderResponse> createOrder(@RequestBody OrderRequest orderRequest) {
         return ResponseEntity.ok(null);
     }
-
-    //онли бустер или менеджеры
+    
     @GetMapping("/availableOrder")
     public ResponseEntity<List<OrderResponse>> getAvailableOrder() {
         return ResponseEntity.ok(orderService.findAllOrdersByStatus(StatusOrder.CREATED_NEW));
